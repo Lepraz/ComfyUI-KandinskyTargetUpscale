@@ -1,0 +1,13 @@
+[project]
+name = "comfyui-kandinsky-target-upscale"
+description = "Kandinsky ImageSR 2.0 wrapper: target long-side resolution (HD/2K/3K/4K/8K/custom), refine (keep size), pure x2/x4, dynamic UI that hides irrelevant widgets."
+version = "1.0.0"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/Lepraz/ComfyUI-KandinskyTargetUpscale"
+
+[tool.comfy]
+PublisherId = "lepraz"
+DisplayName = "Kandinsky Target Size Upscale"
