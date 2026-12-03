@@ -116,11 +116,11 @@
         "Node name for S&R": "LoadImage"
       },
       "widgets_values": [
-        "21.jpg",
+        "photo_2026-06-05_20-31-53.jpg",
         "image"
       ],
       "widgets_values_named": {
-        "image": "21.jpg",
+        "image": "photo_2026-06-05_20-31-53.jpg",
         "upload": "image"
       },
       "color": "#7a9e2a",
@@ -165,12 +165,12 @@
           "opacity": 0.5,
           "images": [
             {
-              "filename": "pixaroma_compare_pixcmp_gtwrd_00009_.png",
+              "filename": "pixaroma_compare_pixcmp_jkeaa_00023_.png",
               "subfolder": "",
               "type": "temp"
             },
             {
-              "filename": "pixaroma_compare_pixcmp_gtwrd_00010_.png",
+              "filename": "pixaroma_compare_pixcmp_jkeaa_00024_.png",
               "subfolder": "",
               "type": "temp"
             }
@@ -217,7 +217,7 @@
         "Node name for S&R": "PixaromaPreview",
         "pixaromaFrames": [
           {
-            "filename": "pixaroma_preview_a4653dedad134c5eb3e7a31d127b2d96.png",
+            "filename": "pixaroma_preview_917af29fae6e4cbd98d579a3b2f3b1e4.png",
             "subfolder": "",
             "type": "temp"
           }
@@ -240,12 +240,12 @@
       "id": 9,
       "type": "MarkdownNote",
       "pos": [
-        44.11371524969201,
-        224.1454432213471
+        36.97883924950734,
+        222.95628966091044
       ],
       "size": [
-        595.0568318588686,
-        876.9121409775544
+        593.8677009796494,
+        920.9108000324932
       ],
       "flags": {},
       "order": 3,
@@ -254,10 +254,10 @@
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "# Kandinsky ImageSR 2.0 & Video SR 2.0 для ComfyUI\n\nЛучший апскейлер для восстановления изображений, особенно файлов низкого качества, или отсканированных старых фото снимков, он не добавляет ничего от себя, использует строго информацию с исходного изображения, понимает и точно воссоздает текстуры, сто процентно сохраняет узнаваемость на обработанных портретных изображениях, работает очень быстро.\n\n### Необходимые узлы\n\n\n - [ComfyUI-KandinskySR](https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR)\n\n\n### Установка узлов\n\nОткройте терминал в папке ComfyUI/custom_nodes и выполните:\n\n```\ngit clone https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR.git\n```\nЗатем потребуется установить дополнительный узел с расширенным функционалом, для этого скопируйте файл __init__.py в директорию \n```\n\\ComfyUI\\custom_nodes\\kandinsky-target-upscale\n```\n## Модели\n\n\n### diffusion_models\n\n- [kandinsky_image_sr_2.0_int8_convrot.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky_image_sr_2.0_int8_convrot.safetensors)\n\n- [kandinsky_image_sr_2.0_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky6_vsr_2.0_distilled2steps_bf16.safetensors)\n\n\n\n### text_encoders\n\n(В этой схеме текстовые энкодеры не используются)\n\n### vae\n\n- [ae.safetensors (FLUX.1 VAE)](https://huggingface.co/flux-safetensors/flux-safetensors/blob/main/ae.safetensors)\n\n## Модели располагаем так:\n\n```\n📂 ComfyUI/\n└── 📂 models/\n    ├──📂 diffusion_models/\n    │   └──📂 kandinsky-sr/\n    │       ├── kandinsky_image_sr_2.0_int8_convrot.safetensors\n    │       └── kandinsky_image_sr_2.0_bf16.safetensors\n    ├──📂 text_encoders/\n    │   └── В этой схеме не используются\n    └──📂 vae/\n        ├── ae.safetensors\n        └── 📂 kandinsky-sr/\n             └── kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors\n```\n## В чем приемущества именно этой схемы.\n\n • Это самая продвинутая нативная реализация для ComfyUI на текущий момент, базируется на неофициальном (стороннием) репозиторий от независимого разработчика PedroMarinhoDev\n\n • Оптимизированные CUDA/Triton-ядра (kernels: fast): Автор написал кастомные ядра внимания и декодирования, благодаря чему генерация картинок идет примерно вдвое быстрее эталонного кода (при условии, что в вашем Portable ComfyUI установлен Triton).\n\n • Другой формат весов: Он не использует папку models/kandinsky_sr/ и оригинальные файлы с Hugging Face. Ему нужны собственные перепакованные однофайловые веса (kandinsky_image_sr_2.0_bf16.safetensors на 9.06 ГБ) из репозитория PedroMarinhoDev/Kandinsky-SR-ComfyUI, которые кладутся в models/diffusion_models/kandinsky-sr/."
+        "# [Workflow by GoldGazeR](https://www.youtube.com/@Bla-Bla-ComfyUI)\n\n## Kandinsky ImageSR Upscaler\n\nЛучший апскейлер для восстановления изображений, особенно файлов низкого качества, или отсканированных старых фото снимков, он не добавляет ничего от себя, использует строго информацию с исходного изображения, понимает и точно воссоздает текстуры, сто процентно сохраняет узнаваемость на обработанных портретных изображениях, работает очень быстро.\n\n### Необходимые узлы\n\n\n - [ComfyUI-KandinskySR](https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR)\n\n\n### Установка узлов\n\nОткройте CMD в папке ComfyUI/custom_nodes и выполните:\n\n```\ngit clone https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR.git\n```\nЗатем потребуется установить дополнительный узел с расширенным функционалом, для этого выполните ещё одну команду: \n```\ngit clone https://github.com/Lepraz/ComfyUI-KandinskyTargetUpscale.git\n```\nЛибо же вы можете открыть менеджер, выбрать пункт Install via Git URL и ввести там эти ссылки: \n```\nhttps://github.com/PedroMarinhoDev/ComfyUI-KandinskySR.git\nhttps://github.com/Lepraz/ComfyUI-KandinskyTargetUpscale.git\n```\n## Модели\n\n\n### diffusion_models\n\n- [kandinsky_image_sr_2.0_int8_convrot.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky_image_sr_2.0_int8_convrot.safetensors)\n\n- [kandinsky_image_sr_2.0_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky6_vsr_2.0_distilled2steps_bf16.safetensors)\n\n\n\n### text_encoders\n\n(В этой схеме текстовые энкодеры не используются)\n\n### vae\n\n- [ae.safetensors (FLUX.1 VAE)](https://huggingface.co/flux-safetensors/flux-safetensors/blob/main/ae.safetensors)\n\n## Модели располагаем так:\n\n```\n📂 ComfyUI/\n└── 📂 models/\n    ├──📂 diffusion_models/\n    │   └──📂 kandinsky-sr/\n    │       ├── kandinsky_image_sr_2.0_int8_convrot.safetensors\n    │       └── kandinsky_image_sr_2.0_bf16.safetensors\n    ├──📂 text_encoders/\n    │   └── В этой схеме не используются\n    └──📂 vae/\n        ├── ae.safetensors\n        └── 📂 kandinsky-sr/\n             └── kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors\n```\n## В чем приемущества именно этой схемы.\n\n • Это самая продвинутая нативная реализация для ComfyUI на текущий момент, базируется на неофициальном (стороннием) репозиторий от независимого разработчика PedroMarinhoDev\n\n • Оптимизированные CUDA/Triton-ядра (kernels: fast): Автор написал кастомные ядра внимания и декодирования, благодаря чему генерация картинок идет примерно вдвое быстрее эталонного кода (при условии, что в вашем Portable ComfyUI установлен Triton).\n\n • Другой формат весов: Он не использует папку models/kandinsky_sr/ и оригинальные файлы с Hugging Face. Ему нужны собственные перепакованные однофайловые веса (kandinsky_image_sr_2.0_bf16.safetensors на 9.06 ГБ) из репозитория PedroMarinhoDev/Kandinsky-SR-ComfyUI, которые кладутся в models/diffusion_models/kandinsky-sr/."
       ],
       "widgets_values_named": {
-        "text": "# Kandinsky ImageSR 2.0 & Video SR 2.0 для ComfyUI\n\nЛучший апскейлер для восстановления изображений, особенно файлов низкого качества, или отсканированных старых фото снимков, он не добавляет ничего от себя, использует строго информацию с исходного изображения, понимает и точно воссоздает текстуры, сто процентно сохраняет узнаваемость на обработанных портретных изображениях, работает очень быстро.\n\n### Необходимые узлы\n\n\n - [ComfyUI-KandinskySR](https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR)\n\n\n### Установка узлов\n\nОткройте терминал в папке ComfyUI/custom_nodes и выполните:\n\n```\ngit clone https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR.git\n```\nЗатем потребуется установить дополнительный узел с расширенным функционалом, для этого скопируйте файл __init__.py в директорию \n```\n\\ComfyUI\\custom_nodes\\kandinsky-target-upscale\n```\n## Модели\n\n\n### diffusion_models\n\n- [kandinsky_image_sr_2.0_int8_convrot.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky_image_sr_2.0_int8_convrot.safetensors)\n\n- [kandinsky_image_sr_2.0_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky6_vsr_2.0_distilled2steps_bf16.safetensors)\n\n\n\n### text_encoders\n\n(В этой схеме текстовые энкодеры не используются)\n\n### vae\n\n- [ae.safetensors (FLUX.1 VAE)](https://huggingface.co/flux-safetensors/flux-safetensors/blob/main/ae.safetensors)\n\n## Модели располагаем так:\n\n```\n📂 ComfyUI/\n└── 📂 models/\n    ├──📂 diffusion_models/\n    │   └──📂 kandinsky-sr/\n    │       ├── kandinsky_image_sr_2.0_int8_convrot.safetensors\n    │       └── kandinsky_image_sr_2.0_bf16.safetensors\n    ├──📂 text_encoders/\n    │   └── В этой схеме не используются\n    └──📂 vae/\n        ├── ae.safetensors\n        └── 📂 kandinsky-sr/\n             └── kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors\n```\n## В чем приемущества именно этой схемы.\n\n • Это самая продвинутая нативная реализация для ComfyUI на текущий момент, базируется на неофициальном (стороннием) репозиторий от независимого разработчика PedroMarinhoDev\n\n • Оптимизированные CUDA/Triton-ядра (kernels: fast): Автор написал кастомные ядра внимания и декодирования, благодаря чему генерация картинок идет примерно вдвое быстрее эталонного кода (при условии, что в вашем Portable ComfyUI установлен Triton).\n\n • Другой формат весов: Он не использует папку models/kandinsky_sr/ и оригинальные файлы с Hugging Face. Ему нужны собственные перепакованные однофайловые веса (kandinsky_image_sr_2.0_bf16.safetensors на 9.06 ГБ) из репозитория PedroMarinhoDev/Kandinsky-SR-ComfyUI, которые кладутся в models/diffusion_models/kandinsky-sr/."
+        "text": "# [Workflow by GoldGazeR](https://www.youtube.com/@Bla-Bla-ComfyUI)\n\n## Kandinsky ImageSR Upscaler\n\nЛучший апскейлер для восстановления изображений, особенно файлов низкого качества, или отсканированных старых фото снимков, он не добавляет ничего от себя, использует строго информацию с исходного изображения, понимает и точно воссоздает текстуры, сто процентно сохраняет узнаваемость на обработанных портретных изображениях, работает очень быстро.\n\n### Необходимые узлы\n\n\n - [ComfyUI-KandinskySR](https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR)\n\n\n### Установка узлов\n\nОткройте CMD в папке ComfyUI/custom_nodes и выполните:\n\n```\ngit clone https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR.git\n```\nЗатем потребуется установить дополнительный узел с расширенным функционалом, для этого выполните ещё одну команду: \n```\ngit clone https://github.com/Lepraz/ComfyUI-KandinskyTargetUpscale.git\n```\nЛибо же вы можете открыть менеджер, выбрать пункт Install via Git URL и ввести там эти ссылки: \n```\nhttps://github.com/PedroMarinhoDev/ComfyUI-KandinskySR.git\nhttps://github.com/Lepraz/ComfyUI-KandinskyTargetUpscale.git\n```\n## Модели\n\n\n### diffusion_models\n\n- [kandinsky_image_sr_2.0_int8_convrot.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky_image_sr_2.0_int8_convrot.safetensors)\n\n- [kandinsky_image_sr_2.0_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky6_vsr_2.0_distilled2steps_bf16.safetensors)\n\n\n\n### text_encoders\n\n(В этой схеме текстовые энкодеры не используются)\n\n### vae\n\n- [ae.safetensors (FLUX.1 VAE)](https://huggingface.co/flux-safetensors/flux-safetensors/blob/main/ae.safetensors)\n\n## Модели располагаем так:\n\n```\n📂 ComfyUI/\n└── 📂 models/\n    ├──📂 diffusion_models/\n    │   └──📂 kandinsky-sr/\n    │       ├── kandinsky_image_sr_2.0_int8_convrot.safetensors\n    │       └── kandinsky_image_sr_2.0_bf16.safetensors\n    ├──📂 text_encoders/\n    │   └── В этой схеме не используются\n    └──📂 vae/\n        ├── ae.safetensors\n        └── 📂 kandinsky-sr/\n             └── kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors\n```\n## В чем приемущества именно этой схемы.\n\n • Это самая продвинутая нативная реализация для ComfyUI на текущий момент, базируется на неофициальном (стороннием) репозиторий от независимого разработчика PedroMarinhoDev\n\n • Оптимизированные CUDA/Triton-ядра (kernels: fast): Автор написал кастомные ядра внимания и декодирования, благодаря чему генерация картинок идет примерно вдвое быстрее эталонного кода (при условии, что в вашем Portable ComfyUI установлен Triton).\n\n • Другой формат весов: Он не использует папку models/kandinsky_sr/ и оригинальные файлы с Hugging Face. Ему нужны собственные перепакованные однофайловые веса (kandinsky_image_sr_2.0_bf16.safetensors на 9.06 ГБ) из репозитория PedroMarinhoDev/Kandinsky-SR-ComfyUI, которые кладутся в models/diffusion_models/kandinsky-sr/."
       },
       "color": "#5086d3",
       "bgcolor": "#2b333e"
@@ -271,7 +271,7 @@
       ],
       "size": [
         566.7282962141406,
-        218
+        242
       ],
       "flags": {},
       "order": 7,
@@ -307,17 +307,19 @@
       },
       "widgets_values": [
         "target size",
-        "2K 2560",
-        "auto",
-        2,
+        "custom",
+        2560,
+        "model (4x)",
+        8,
         "fast",
         1
       ],
       "widgets_values_named": {
         "mode": "target size",
-        "mode.target": "2K 2560",
-        "mode.detail source": "auto",
-        "creativity": 2,
+        "mode.target": "custom",
+        "mode.target.custom size": 2560,
+        "mode.detail source": "model (4x)",
+        "creativity": 8,
         "kernels": "fast",
         "tile_batch_size": 1
       },
@@ -535,10 +537,10 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.37974983358324566,
+      "scale": 0.5559917313492556,
       "offset": [
-        2162.200070165788,
-        419.782063060339
+        114.87784077136484,
+        542.4842356255014
       ]
     },
     "frontendVersion": "1.59.10",

@@ -1,0 +1,553 @@
+{
+  "id": "500d6bed-f1e8-4a5c-9c75-199c300c5541",
+  "revision": 0,
+  "last_node_id": 21,
+  "last_link_id": 43,
+  "nodes": [
+    {
+      "id": 2,
+      "type": "KandinskyImageSRLoader",
+      "pos": [
+        68.56198959914454,
+        -108.92004208850013
+      ],
+      "size": [
+        508.87939794921397,
+        95.32337308171219
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "KANDINSKY_IMAGE_SR",
+          "links": [
+            40
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "kandinsky-sr-native",
+        "ver": "1.0.0",
+        "Node name for S&R": "KandinskyImageSRLoader"
+      },
+      "widgets_values": [
+        "kandinsky-sr\\kandinsky_image_sr_2.0_int8_convrot.safetensors"
+      ],
+      "widgets_values_named": {
+        "model": "kandinsky-sr\\kandinsky_image_sr_2.0_int8_convrot.safetensors"
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        63.91864016910267,
+        51.69533604208473
+      ],
+      "size": [
+        514.5758877216949,
+        78.1637833170181
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            41
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "ae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "ae.safetensors"
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 4,
+      "type": "LoadImage",
+      "pos": [
+        744.5038946755126,
+        -116.53980595478428
+      ],
+      "size": [
+        569.0472823754178,
+        592.796727767512
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            7,
+            42
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "photo_2026-06-05_20-31-53.jpg",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "photo_2026-06-05_20-31-53.jpg",
+        "upload": "image"
+      },
+      "color": "#7a9e2a",
+      "bgcolor": "#313625"
+    },
+    {
+      "id": 7,
+      "type": "PixaromaCompare",
+      "pos": [
+        1845.0310566687688,
+        -120.04742594428453
+      ],
+      "size": [
+        1290.1030835975507,
+        1393.9102827701015
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 7
+        },
+        {
+          "name": "image2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 5
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfyui_fearnworksnodes",
+        "ver": "0.1.2",
+        "Node name for S&R": "PixaromaCompare",
+        "compareState": {
+          "mode": 0,
+          "showWhich": 0,
+          "opacity": 0.5,
+          "images": [
+            {
+              "filename": "pixaroma_compare_pixcmp_jkeaa_00023_.png",
+              "subfolder": "",
+              "type": "temp"
+            },
+            {
+              "filename": "pixaroma_compare_pixcmp_jkeaa_00024_.png",
+              "subfolder": "",
+              "type": "temp"
+            }
+          ]
+        },
+        "pixAccent": "#65a30d"
+      },
+      "color": "#1d1d1d",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 8,
+      "type": "PixaromaPreview",
+      "pos": [
+        1454.0730321244373,
+        -111.45496932007593
+      ],
+      "size": [
+        363.6034269067243,
+        348
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 43
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui_fearnworksnodes",
+        "ver": "0.1.2",
+        "Node name for S&R": "PixaromaPreview",
+        "pixaromaFrames": [
+          {
+            "filename": "pixaroma_preview_917af29fae6e4cbd98d579a3b2f3b1e4.png",
+            "subfolder": "",
+            "type": "temp"
+          }
+        ],
+        "pixaromaSelected": 0,
+        "pixaromaExpanded": false
+      },
+      "widgets_values": [
+        "img",
+        "preview"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "img",
+        "save_mode": "preview"
+      },
+      "color": "#7a9e2a",
+      "bgcolor": "#313625"
+    },
+    {
+      "id": 9,
+      "type": "MarkdownNote",
+      "pos": [
+        36.97883924950734,
+        222.95628966091044
+      ],
+      "size": [
+        593.8677009796494,
+        920.9108000324932
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "# Kandinsky ImageSR 2.0 & Video SR 2.0 для ComfyUI\n\nЛучший апскейлер для восстановления изображений, особенно файлов низкого качества, или отсканированных старых фото снимков, он не добавляет ничего от себя, использует строго информацию с исходного изображения, понимает и точно воссоздает текстуры, сто процентно сохраняет узнаваемость на обработанных портретных изображениях, работает очень быстро.\n\n### Необходимые узлы\n\n\n - [ComfyUI-KandinskySR](https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR)\n\n\n### Установка узлов\n\nОткройте CMD в папке ComfyUI/custom_nodes и выполните:\n\n```\ngit clone https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR.git\n```\nЗатем потребуется установить дополнительный узел с расширенным функционалом, для этого выполните ещё одну команду: \n```\ngit clone https://github.com/Lepraz/ComfyUI-KandinskyTargetUpscale.git\n```\nЛибо же вы можете открыть менеджер, выбрать пункт Install via Git URL и ввести там эти ссылки: \n```\nhttps://github.com/PedroMarinhoDev/ComfyUI-KandinskySR.git\nhttps://github.com/Lepraz/ComfyUI-KandinskyTargetUpscale.git\n```\n## Модели\n\n\n### diffusion_models\n\n- [kandinsky_image_sr_2.0_int8_convrot.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky_image_sr_2.0_int8_convrot.safetensors)\n\n- [kandinsky_image_sr_2.0_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky6_vsr_2.0_distilled2steps_bf16.safetensors)\n\n\n\n### text_encoders\n\n(В этой схеме текстовые энкодеры не используются)\n\n### vae\n\n- [ae.safetensors (FLUX.1 VAE)](https://huggingface.co/flux-safetensors/flux-safetensors/blob/main/ae.safetensors)\n\n## Модели располагаем так:\n\n```\n📂 ComfyUI/\n└── 📂 models/\n    ├──📂 diffusion_models/\n    │   └──📂 kandinsky-sr/\n    │       ├── kandinsky_image_sr_2.0_int8_convrot.safetensors\n    │       └── kandinsky_image_sr_2.0_bf16.safetensors\n    ├──📂 text_encoders/\n    │   └── В этой схеме не используются\n    └──📂 vae/\n        ├── ae.safetensors\n        └── 📂 kandinsky-sr/\n             └── kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors\n```\n## В чем приемущества именно этой схемы.\n\n • Это самая продвинутая нативная реализация для ComfyUI на текущий момент, базируется на неофициальном (стороннием) репозиторий от независимого разработчика PedroMarinhoDev\n\n • Оптимизированные CUDA/Triton-ядра (kernels: fast): Автор написал кастомные ядра внимания и декодирования, благодаря чему генерация картинок идет примерно вдвое быстрее эталонного кода (при условии, что в вашем Portable ComfyUI установлен Triton).\n\n • Другой формат весов: Он не использует папку models/kandinsky_sr/ и оригинальные файлы с Hugging Face. Ему нужны собственные перепакованные однофайловые веса (kandinsky_image_sr_2.0_bf16.safetensors на 9.06 ГБ) из репозитория PedroMarinhoDev/Kandinsky-SR-ComfyUI, которые кладутся в models/diffusion_models/kandinsky-sr/."
+      ],
+      "widgets_values_named": {
+        "text": "# Kandinsky ImageSR 2.0 & Video SR 2.0 для ComfyUI\n\nЛучший апскейлер для восстановления изображений, особенно файлов низкого качества, или отсканированных старых фото снимков, он не добавляет ничего от себя, использует строго информацию с исходного изображения, понимает и точно воссоздает текстуры, сто процентно сохраняет узнаваемость на обработанных портретных изображениях, работает очень быстро.\n\n### Необходимые узлы\n\n\n - [ComfyUI-KandinskySR](https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR)\n\n\n### Установка узлов\n\nОткройте CMD в папке ComfyUI/custom_nodes и выполните:\n\n```\ngit clone https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR.git\n```\nЗатем потребуется установить дополнительный узел с расширенным функционалом, для этого выполните ещё одну команду: \n```\ngit clone https://github.com/Lepraz/ComfyUI-KandinskyTargetUpscale.git\n```\nЛибо же вы можете открыть менеджер, выбрать пункт Install via Git URL и ввести там эти ссылки: \n```\nhttps://github.com/PedroMarinhoDev/ComfyUI-KandinskySR.git\nhttps://github.com/Lepraz/ComfyUI-KandinskyTargetUpscale.git\n```\n## Модели\n\n\n### diffusion_models\n\n- [kandinsky_image_sr_2.0_int8_convrot.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky_image_sr_2.0_int8_convrot.safetensors)\n\n- [kandinsky_image_sr_2.0_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky6_vsr_2.0_distilled2steps_bf16.safetensors)\n\n\n\n### text_encoders\n\n(В этой схеме текстовые энкодеры не используются)\n\n### vae\n\n- [ae.safetensors (FLUX.1 VAE)](https://huggingface.co/flux-safetensors/flux-safetensors/blob/main/ae.safetensors)\n\n## Модели располагаем так:\n\n```\n📂 ComfyUI/\n└── 📂 models/\n    ├──📂 diffusion_models/\n    │   └──📂 kandinsky-sr/\n    │       ├── kandinsky_image_sr_2.0_int8_convrot.safetensors\n    │       └── kandinsky_image_sr_2.0_bf16.safetensors\n    ├──📂 text_encoders/\n    │   └── В этой схеме не используются\n    └──📂 vae/\n        ├── ae.safetensors\n        └── 📂 kandinsky-sr/\n             └── kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors\n```\n## В чем приемущества именно этой схемы.\n\n • Это самая продвинутая нативная реализация для ComfyUI на текущий момент, базируется на неофициальном (стороннием) репозиторий от независимого разработчика PedroMarinhoDev\n\n • Оптимизированные CUDA/Triton-ядра (kernels: fast): Автор написал кастомные ядра внимания и декодирования, благодаря чему генерация картинок идет примерно вдвое быстрее эталонного кода (при условии, что в вашем Portable ComfyUI установлен Triton).\n\n • Другой формат весов: Он не использует папку models/kandinsky_sr/ и оригинальные файлы с Hugging Face. Ему нужны собственные перепакованные однофайловые веса (kandinsky_image_sr_2.0_bf16.safetensors на 9.06 ГБ) из репозитория PedroMarinhoDev/Kandinsky-SR-ComfyUI, которые кладутся в models/diffusion_models/kandinsky-sr/."
+      },
+      "color": "#5086d3",
+      "bgcolor": "#2b333e"
+    },
+    {
+      "id": 18,
+      "type": "KandinskyTargetUpscale",
+      "pos": [
+        748.7714190247863,
+        553.2354388056342
+      ],
+      "size": [
+        566.7282962141406,
+        242
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "KANDINSKY_IMAGE_SR",
+          "link": 40
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 41
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 42
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            43
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KandinskyTargetUpscale"
+      },
+      "widgets_values": [
+        "target size",
+        "custom",
+        2560,
+        "model (4x)",
+        8,
+        "fast",
+        1
+      ],
+      "widgets_values_named": {
+        "mode": "target size",
+        "mode.target": "custom",
+        "mode.target.custom size": 2560,
+        "mode.detail source": "model (4x)",
+        "creativity": 8,
+        "kernels": "fast",
+        "tile_batch_size": 1
+      },
+      "color": "#7a9e2a",
+      "bgcolor": "#313625"
+    },
+    {
+      "id": 19,
+      "type": "MarkdownNote",
+      "pos": [
+        758.0387106562893,
+        858.6028013681658
+      ],
+      "size": [
+        561.7841240203991,
+        424.91334301520396
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Kandinsky Target Size Upscale Settings",
+      "properties": {},
+      "widgets_values": [
+        "# Основные режимы узла Kandinsky Target Size Upscale\n\n## Режим target size\n\n - позволяет указать точный размер обработанного изображения по длинной стороне, вы можете либо использовать готовые\nпредустановки и выбрать из списка подходящий вам размер, либо выбрать поле target пункт custom и ввести желаемый размер вручную.\n\n\n## Режим refine (keep size) \n\n- прогон в таком режиме не изменяет размеры исходного изображения, и лишь добавляет детализацию.\n\n## Режимы pure x2/4 of input \n\n- стандартные режимы, увеличивают исходное изображение в два или четыре раза.\n\n## Настройка detail source \n\n- не связана с размерами изобрарения и не влияет на них, не путайте с режимом pure. Данная настройка это обходной путь добавления креативности используя переключатель внутреннего множителя (detail source: auto / source (2x) / model (4x)).\n\n- source (2x) — : максимум исходных деталей.\n\n- model (4x) — : модель синтезирует больше, но лица могут измениться.\n\n\n## Режим creativity \n- изменяет уровень детализации (0–8) при этом не ломает узнаваемость: он управляет уровнем шума одного шага, а не разрешением входа."
+      ],
+      "widgets_values_named": {
+        "text": "# Основные режимы узла Kandinsky Target Size Upscale\n\n## Режим target size\n\n - позволяет указать точный размер обработанного изображения по длинной стороне, вы можете либо использовать готовые\nпредустановки и выбрать из списка подходящий вам размер, либо выбрать поле target пункт custom и ввести желаемый размер вручную.\n\n\n## Режим refine (keep size) \n\n- прогон в таком режиме не изменяет размеры исходного изображения, и лишь добавляет детализацию.\n\n## Режимы pure x2/4 of input \n\n- стандартные режимы, увеличивают исходное изображение в два или четыре раза.\n\n## Настройка detail source \n\n- не связана с размерами изобрарения и не влияет на них, не путайте с режимом pure. Данная настройка это обходной путь добавления креативности используя переключатель внутреннего множителя (detail source: auto / source (2x) / model (4x)).\n\n- source (2x) — : максимум исходных деталей.\n\n- model (4x) — : модель синтезирует больше, но лица могут измениться.\n\n\n## Режим creativity \n- изменяет уровень детализации (0–8) при этом не ломает узнаваемость: он управляет уровнем шума одного шага, а не разрешением входа."
+      },
+      "color": "#aecf2a",
+      "bgcolor": "#393e25"
+    },
+    {
+      "id": 20,
+      "type": "PixaromaLabel",
+      "pos": [
+        1627.6577666975238,
+        1416.870901916661
+      ],
+      "size": [
+        1045,
+        114
+      ],
+      "flags": {
+        "no_title": true
+      },
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfyui-pixaroma",
+        "ver": "1.3.75",
+        "Node name for S&R": "PixaromaLabel",
+        "aux_id": "pixaroma/ComfyUI-Pixaroma",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "{\"text\":\"Kandinsky Image Upscaler\",\"fontSize\":94,\"fontFamily\":\"Impact\",\"fontColor\":\"#a3e635\",\"textAlign\":\"left\",\"backgroundColor\":\"transparent\",\"padding\":10,\"borderRadius\":6,\"opacity\":0.7,\"fontWeight\":\"normal\",\"lineHeight\":1}"
+      ],
+      "widgets_values_named": {
+        "label_json": "{\"text\":\"Kandinsky Image Upscaler\",\"fontSize\":94,\"fontFamily\":\"Impact\",\"fontColor\":\"#a3e635\",\"textAlign\":\"left\",\"backgroundColor\":\"transparent\",\"padding\":10,\"borderRadius\":6,\"opacity\":0.7,\"fontWeight\":\"normal\",\"lineHeight\":1}"
+      },
+      "color": "rgba(0,0,0,0)",
+      "bgcolor": "rgba(0,0,0,0)"
+    },
+    {
+      "id": 21,
+      "type": "Fast Groups Bypasser (rgthree)",
+      "pos": [
+        -456.92124070379856,
+        -267.7143034115785
+      ],
+      "size": [
+        386.575411319626,
+        93.88428129428303
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "OPT_CONNECTION",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "title": "Kandinsky Image Upscaler Bypasser",
+      "properties": {
+        "matchColors": "",
+        "matchTitle": "Kandinsky Image Upscaler",
+        "showNav": false,
+        "showAllGraphs": true,
+        "sort": "position",
+        "customSortAlphabet": "",
+        "toggleRestriction": "default",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "color": "#222",
+      "bgcolor": "#000"
+    }
+  ],
+  "links": [
+    [
+      5,
+      8,
+      0,
+      7,
+      1,
+      "IMAGE"
+    ],
+    [
+      7,
+      4,
+      0,
+      7,
+      0,
+      "IMAGE"
+    ],
+    [
+      43,
+      18,
+      0,
+      8,
+      0,
+      "IMAGE"
+    ],
+    [
+      40,
+      2,
+      0,
+      18,
+      0,
+      "KANDINSKY_IMAGE_SR"
+    ],
+    [
+      41,
+      3,
+      0,
+      18,
+      1,
+      "VAE"
+    ],
+    [
+      42,
+      4,
+      0,
+      18,
+      2,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 4,
+      "title": "Kandinsky Image Upscaler",
+      "bounding": [
+        -31.886894465285113,
+        -294.55084411712056,
+        3288.298820505336,
+        1923.5611306458136
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 1,
+      "title": "Load Models",
+      "bounding": [
+        24.06416264661577,
+        -212.15722272192525,
+        629.695076364598,
+        369.251144615007
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "Load Image and parametrs",
+      "bounding": [
+        707.5635404389128,
+        -213.35246080928363,
+        678.5570321570557,
+        1556.6634476490512
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Save and preview",
+      "bounding": [
+        1419.5327205612582,
+        -206.00032022993304,
+        1776.7925881276053,
+        1514.2156666904452
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.4177248169415888,
+      "offset": [
+        1050.1369567522845,
+        554.4739737548549
+      ]
+    },
+    "frontendVersion": "1.59.10",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}
